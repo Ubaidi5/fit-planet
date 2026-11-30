@@ -120,6 +120,17 @@ export const env = {
     },
   },
 
+  /** JSON API for the members app (Vite PWA, later Capacitor). See src/server/api */
+  membersApi: {
+    /** Exact origins allowed to call /api/v1 from a browser, comma separated (e.g. https://app.fitplanet.com) */
+    allowedOrigins: (read("MEMBERS_APP_ORIGINS") ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:5173,http://127.0.0.1:5173"))
+      .split(",")
+      .map((origin) => origin.trim().replace(/\/$/, ""))
+      .filter(Boolean),
+    /** Signs access tokens. Falls back to a key derived from AUTH_SECRET, so it is optional */
+    jwtSecret: read("MEMBERS_API_JWT_SECRET"),
+  },
+
   /** Bearer token the server's cron sends to /api/cron/* */
   cronSecret: read("CRON_SECRET"),
 

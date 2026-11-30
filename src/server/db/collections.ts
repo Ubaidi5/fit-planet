@@ -2,6 +2,7 @@ import "server-only";
 import { ObjectId } from "mongodb";
 import { getDb } from "./client";
 import type {
+  ApiSessionDoc,
   StaffInviteDoc,
   AdminLogDoc,
   BookingDoc,
@@ -41,6 +42,7 @@ export const collections = {
   reports: async () => (await getDb()).collection<ReportDoc>("reports"),
   adminLog: async () => (await getDb()).collection<AdminLogDoc>("admin_log"),
   staffInvites: async () => (await getDb()).collection<StaffInviteDoc>("staff_invites"),
+  apiSessions: async () => (await getDb()).collection<ApiSessionDoc>("api_sessions"),
 };
 
 /** Parses a string id, returning null instead of throwing on bad input */
@@ -96,6 +98,8 @@ export function ensureIndexes() {
         db.collection("staff_invites").createIndex({ tokenHash: 1 }, { unique: true }),
         db.collection("staff_invites").createIndex({ gymId: 1, email: 1 }),
         db.collection("staff_invites").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+        db.collection("api_sessions").createIndex({ userId: 1 }),
+        db.collection("api_sessions").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
       ]);
     })().catch((error) => {
       indexesReady = null;
