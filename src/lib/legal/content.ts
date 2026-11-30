@@ -22,7 +22,7 @@ export interface LegalDetails {
   jurisdiction?: string;
 }
 
-export const LEGAL_UPDATED = "2026-10-30";
+export const LEGAL_UPDATED = "2026-11-30";
 
 const contact = (d: LegalDetails) => (d.email ? `by email at ${d.email}` : "through the contact details on our imprint page");
 
@@ -64,7 +64,7 @@ export function privacySections(d: LegalDetails, tracking: TrackingDisclosure = 
           "Payments: card payments are handled by Stripe. We never see or store your full card number; we keep the payment reference and status.",
           "Gym visits: when a gym scans your pass we record the time and the gym.",
           "Error reports: when a page fails, the technical details (page address without its query string, browser, device type and the error itself) go to our error monitoring so we can fix it. Reports carry no name, email, cookies or form contents.",
-          "Training: routines you build and workouts you log, including sets, reps and weights.",
+          "Training: routines you build and workouts you log, including sets, reps and weights. When you log a workout within a few hours of a gym checking you in, we note that gym on the workout.",
           "Social: your handle, bio, posts, photos, likes, comments, who you follow and who follows you, and reports you send.",
           "Reviews: the rating and text you write about a gym.",
           "Devices: if you allow notifications, a push token and your browser or device type.",
@@ -98,7 +98,7 @@ export function privacySections(d: LegalDetails, tracking: TrackingDisclosure = 
       title: "Who sees it",
       body: [
         [
-          "The gym you book sees your name, email address, phone number, pass and visit history at that gym.",
+          "The gym you book sees your name, email address, phone number, pass and visit history at that gym. For workouts logged after a visit, the gym sees only totals across all members (such as how many sets were done on each kind of equipment), never your own workouts.",
           "Other members see what you share on the social side, depending on your visibility setting, and your name next to reviews you write.",
           "Service providers who process data for us under contract: hosting (Amazon Web Services), payments (Stripe), push notifications (Google Firebase), error monitoring (Sentry), email delivery, and file storage.",
           "Google or Facebook, if you choose to sign in with them.",

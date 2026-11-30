@@ -19,6 +19,7 @@ import { getRegion } from "@/lib/i18n/server";
 import { formatDate } from "@/lib/dates";
 import { allow } from "@/server/rate-limit";
 import { reportError } from "@/lib/monitoring";
+import { ASSET_CATEGORIES, FLOOR_LIMITS, ZONE_KINDS } from "@/lib/floor";
 
 const time = z.string().regex(/^([01]\d|2[0-4]):[0-5]\d$/, "time");
 const money = z.coerce.number().min(0).max(10_000_000);
@@ -317,4 +318,44 @@ export async function updatePricingAction(gymId: string, input: z.input<typeof p
   revalidatePath("/studio", "layout");
   revalidatePath(`/gyms/${gym.slug}`);
   return done("pricesUpdated");
+}
+
+const floorText = z.string().trim().min(1, "floorName").max(FLOOR_LIMITS.name);
+const floorSchema = z
+  .object({
+    zones: z
+      .array(z.object({ id: z.string().regex(/^[a-z0-9]{4,16}$/), name: floorText, kind: z.enum(ZONE_KINDS) }))
+      .max(FLOOR_LIMITS.zones),
+    assets: z
+      .array(
+        z.object({
+          id: z.string().regex(/^[a-z0-9]{4,16}$/),
+          name: floorText,
+          category: z.enum(ASSET_CATEGORIES),
+          zoneId: z.string().nullable(),
+          quantity: z.coerce.number().int().min(1, "atLeastOne").max(FLOOR_LIMITS.quantity),
+          status: z.enum(["ok", "faulty"]),
+        }),
+      )
+      .max(FLOOR_LIMITS.assets),
+  })
+  .transform((floor) => {
+    // Items in a zone that was just removed fall back to "no zone"
+    const zoneIds = new Set(floor.zones.map((z) => z.id));
+    return { ...floor, assets: floor.assets.map((a) => ({ ...a, zoneId: a.zoneId && zoneIds.has(a.zoneId) ? a.zoneId : null })) };
+  });
+
+export type FloorInput = z.input<typeof floorSchema>;
+
+/** Gym Insights setup: the zones of the floor and the equipment in them */
+export async function saveFloorAction(gymId: string, input: FloorInput): Promise<ActionResult> {
+  const ctx = await ownerOrError();
+  const id = toObjectId(gymId);
+  const gym = ctx?.gyms.find((g) => id && g._id.equals(id) && g.ownerId.equals(ctx.user._id));
+  if (!ctx || !gym) return fail("ownerOnly");
+  const parsed = floorSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  await (await collections.gyms()).updateOne({ _id: gym._id }, { $set: { floor: { ...parsed.data, updatedAt: new Date() }, updatedAt: new Date() } });
+  revalidatePath("/studio/insights", "layout");
+  return done("floorSaved");
 }

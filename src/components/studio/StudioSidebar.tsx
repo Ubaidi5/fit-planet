@@ -20,6 +20,7 @@ import {
   HiOutlineBell,
   HiOutlineArrowRightOnRectangle,
   HiOutlineUserGroup,
+  HiOutlinePresentationChartLine,
 } from "react-icons/hi2";
 import { signOutAction } from "@/actions/auth";
 
@@ -39,6 +40,7 @@ const moduleGroups: { label: string; items: ModuleLink[] }[] = [
     label: "overview",
     items: [
       { key: "dashboard", href: "/studio/dashboard", icon: HiOutlineChartBarSquare },
+      { key: "insights", href: "/studio/insights", icon: HiOutlinePresentationChartLine },
       { key: "checkin", href: "/studio/checkin", icon: HiOutlineQrCode, badge: "scan", staff: true },
       { key: "bookings", href: "/studio/bookings", icon: HiOutlineCalendarDays, staff: true },
       { key: "notifications", href: "/studio/notifications", icon: HiOutlineBell, staff: true },
@@ -164,7 +166,7 @@ export function StudioSidebar({
               )}
               <div className="space-y-0.5">
                 {group.items.map((module) => {
-                  const isActive = pathname === module.href;
+                  const isActive = pathname === module.href || pathname.startsWith(`${module.href}/`);
                   const Icon = module.icon;
                   return (
                     <Link

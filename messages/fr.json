@@ -1371,7 +1371,8 @@
         "scan": "Scan",
         "alerts": "Alertes"
       },
-      "team": "Équipe"
+      "team": "Équipe",
+      "insights": "Analyses"
     },
     "pages": {
       "inbox": "Boîte de réception",
@@ -1551,7 +1552,8 @@
       "scan": "Scanner",
       "noCheckins": "Personne n'est encore entré.",
       "peak": "Heures de pointe",
-      "peakHint": "Entrées moyennes par heure, 30 derniers jours"
+      "peakHint": "Entrées moyennes par heure, 30 derniers jours",
+      "openInsights": "Voir les analyses"
     },
     "bookings": {
       "range": "du {from} au {to}",
@@ -1770,6 +1772,159 @@
       "expiredTitle": "Cette invitation a expiré",
       "expiredText": "Les liens d'invitation sont valables sept jours. Demandez-en un nouveau au propriétaire de la salle.",
       "toStudio": "Aller sur Fit Planet Studio"
+    },
+    "insights": {
+      "title": "Analyses",
+      "description": "Comment les membres utilisent {gym}, d'après les check-ins et les séances enregistrées.",
+      "setup": "Configurer le plateau",
+      "gymPicker": "Choisir une salle",
+      "kpi": {
+        "visits": "Visites · 30 jours",
+        "members": "Membres · 30 jours",
+        "newMembers": "{count, plural, =0 {aucune première visite} one {# première visite} other {# premières visites}}",
+        "returning": "Revenus",
+        "returningSub": "deux visites ou plus",
+        "peak": "Pic d'affluence",
+        "peakSub": "{people} sur {capacity} · {slot}",
+        "noPeak": "Pas encore assez de check-ins",
+        "trend": "{trend} % par rapport aux 30 jours précédents",
+        "perMember": "{count} visites par membre"
+      },
+      "heatmap": {
+        "title": "Quand c'est plein",
+        "hint": "Personnes estimées sur le plateau, moyenne des {weeks} dernières semaines.",
+        "aria": "Carte d'affluence par jour et par heure",
+        "cell": "{day} {hour} : environ {people} personnes",
+        "closed": "Fermé",
+        "quiet": "Calme",
+        "busy": "Plein",
+        "crowded": "Proche de la capacité",
+        "empty": "Aucun check-in ces {weeks} dernières semaines. La carte se remplit dès que les membres font leur check-in."
+      },
+      "moments": {
+        "title": "Moments où agir",
+        "busiest": "Le plus chargé",
+        "busiestHint": "Renforcez l'équipe sur le plateau et évitez les cours sur ce créneau.",
+        "quietest": "Heure d'ouverture la plus calme",
+        "quietestHint": "Un bon créneau pour des pass heures creuses ou des promotions.",
+        "crowded": "Heures chargées par semaine",
+        "crowdedHint": "Heures où le plateau atteint {share} % de votre capacité de {capacity}.",
+        "byDay": "Visites moyennes par jour",
+        "people": "{people} personnes"
+      },
+      "attendance": {
+        "title": "Fréquentation",
+        "hint": "Check-ins par semaine, {weeks} dernières semaines.",
+        "aria": "Visites par semaine",
+        "bar": "Semaine du {date} : {visits, plural, one {# visite} other {# visites}} par {members, plural, one {# membre} other {# membres}}",
+        "thisWeek": "Cette semaine",
+        "visits": "Visites",
+        "members": "Membres"
+      },
+      "equipment": {
+        "title": "Demande d'équipement",
+        "hint": "Part des séries enregistrées ici ces 30 derniers jours, à côté de votre part d'équipements en état de marche.",
+        "demand": "Usage enregistré",
+        "supply": "Votre équipement",
+        "items": "{count, plural, one {# appareil} other {# appareils}}",
+        "sets": "{count, plural, one {# série} other {# séries}}",
+        "summary": "{workouts, plural, one {# séance} other {# séances}} par {members, plural, one {# membre} other {# membres}} · {sets, plural, one {# série} other {# séries}}",
+        "early": "Première lecture : les signaux se confirment à partir d'environ {min} séries enregistrées.",
+        "noFloorTitle": "Dites-nous ce qu'il y a sur votre plateau",
+        "noFloorBody": "Renseignez vos zones et votre équipement une fois. Nous les comparons ensuite à ce que les membres utilisent vraiment.",
+        "noFloorCta": "Configurer le plateau",
+        "noWorkoutsTitle": "Aucune séance enregistrée ici pour l'instant",
+        "noWorkoutsBody": "Quand les membres font leur check-in et enregistrent une séance dans l'app Fit Planet, leurs séries comptent ici pour votre équipement.",
+        "signal": {
+          "high": "Très demandé",
+          "balanced": "Équilibré",
+          "low": "Peu utilisé",
+          "unused": "Inutilisé",
+          "missing": "Non renseigné"
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "hint": "Part des séries enregistrées par zone.",
+        "items": "{count, plural, one {# appareil} other {# appareils}}",
+        "faulty": "{count} en panne",
+        "empty": "Ajoutez des zones dans la configuration pour voir les espaces les plus utilisés.",
+        "edit": "Modifier le plateau"
+      },
+      "faulty": {
+        "title": "Hors service",
+        "empty": "Rien n'est signalé en panne. Signalez les appareils cassés dans la configuration pour qu'ils ne comptent pas comme disponibles.",
+        "noZone": "Sans zone"
+      },
+      "compare": {
+        "title": "Vos salles côte à côte",
+        "hint": "30 derniers jours. Le chiffre d'affaires compte les réservations en ligne et à l'accueil dans la devise de chaque salle.",
+        "gym": "Salle",
+        "visits": "Visites",
+        "members": "Membres",
+        "revenue": "Chiffre d'affaires",
+        "busiest": "Le plus chargé",
+        "rating": "Note",
+        "open": "Voir les analyses de {gym}"
+      },
+      "method": {
+        "title": "Comment ces chiffres sont calculés",
+        "body": "Chaque check-in compte pour une visite. L'affluence suppose une visite d'environ {minutes} minutes : ce sont des estimations, pas des comptages. L'usage de l'équipement vient des séances que les membres enregistrent dans l'app quelques heures après leur check-in ici. Aucune caméra n'est utilisée, et vous ne voyez que des totaux, jamais qui s'est entraîné sur quoi."
+      }
+    },
+    "floor": {
+      "title": "Configuration du plateau",
+      "description": "Renseignez les zones de {gym} et l'équipement qu'elles contiennent. Les membres ne le voient jamais.",
+      "back": "Retour aux analyses",
+      "zones": "Zones",
+      "zonesHint": "Espaces de la salle, comme le plateau cardio ou la salle de poids libres.",
+      "addZone": "Ajouter une zone",
+      "zoneName": "Nom de la zone",
+      "zoneKind": "Type",
+      "removeZone": "Supprimer {name}",
+      "noZones": "Aucune zone pour l'instant. Ajoutez-en une ou partez des suggestions.",
+      "suggest": "Ajouter les zones suggérées",
+      "assets": "Équipement",
+      "assetsHint": "Comptez chaque machine ou lot une seule fois. Signalez les appareils cassés comme en panne pour qu'ils ne comptent pas comme disponibles.",
+      "addAsset": "Ajouter un équipement",
+      "assetName": "Nom",
+      "assetNamePlaceholder": "ex. tapis Life Fitness",
+      "category": "Type",
+      "zone": "Zone",
+      "noZone": "Sans zone",
+      "quantity": "Qté",
+      "status": "État",
+      "ok": "En marche",
+      "faulty": "En panne",
+      "removeAsset": "Supprimer {name}",
+      "noAssets": "Aucun équipement renseigné pour l'instant.",
+      "count": "{zones, plural, one {# zone} other {# zones}} · {items, plural, one {# appareil} other {# appareils}}",
+      "save": "Enregistrer le plateau",
+      "saving": "Enregistrement…",
+      "unsaved": "Modifications non enregistrées",
+      "failed": "Impossible d'enregistrer le plateau",
+      "kinds": {
+        "cardio": "Cardio",
+        "free_weights": "Poids libres",
+        "machines": "Machines",
+        "functional": "Fonctionnel",
+        "studio": "Salle de cours",
+        "other": "Autre"
+      },
+      "categories": {
+        "treadmill": "Tapis de course",
+        "bike": "Vélo",
+        "rowing_machine": "Rameur",
+        "barbell": "Barre et rack",
+        "dumbbell": "Haltères",
+        "kettlebell": "Kettlebells",
+        "bench": "Banc",
+        "cable": "Poulie",
+        "machine": "Machine guidée",
+        "pull_up_bar": "Barre de traction",
+        "resistance_band": "Élastiques",
+        "other": "Autre"
+      }
     }
   },
   "heroWallet": {
@@ -1902,7 +2057,8 @@
       "tooShort": "C’est trop court",
       "invalid": "Vérifiez ce champ",
       "handle": "Indiquez seulement l’identifiant, sans le lien",
-      "timezone": "Choisissez un fuseau horaire valide"
+      "timezone": "Choisissez un fuseau horaire valide",
+      "floorName": "Donnez-lui un nom."
     },
     "done": {
       "bookingCancelled": "Réservation annulée.",
@@ -1922,7 +2078,8 @@
       "savedToRoutines": "Enregistré dans vos routines",
       "socialSaved": "Profil social enregistré.",
       "unpublished": "Fiche masquée de la recherche.",
-      "inviteSent": "Invitation envoyée à {email}."
+      "inviteSent": "Invitation envoyée à {email}.",
+      "floorSaved": "Plateau enregistré. Les analyses l'utilisent déjà."
     }
   },
   "notify": {

@@ -1371,7 +1371,8 @@
         "scan": "Escanear",
         "alerts": "Avisos"
       },
-      "team": "Equipo"
+      "team": "Equipo",
+      "insights": "Análisis"
     },
     "pages": {
       "inbox": "Bandeja",
@@ -1551,7 +1552,8 @@
       "scan": "Escanear",
       "noCheckins": "Nadie ha entrado todavía.",
       "peak": "Horas punta",
-      "peakHint": "Entradas medias por hora, últimos 30 días"
+      "peakHint": "Entradas medias por hora, últimos 30 días",
+      "openInsights": "Abrir análisis"
     },
     "bookings": {
       "range": "del {from} al {to}",
@@ -1770,6 +1772,159 @@
       "expiredTitle": "Esta invitación ha caducado",
       "expiredText": "Los enlaces de invitación duran siete días. Pide uno nuevo al dueño del gimnasio.",
       "toStudio": "Ir a Fit Planet Studio"
+    },
+    "insights": {
+      "title": "Análisis",
+      "description": "Cómo usan los socios {gym}, a partir de check-ins y entrenamientos registrados.",
+      "setup": "Configurar sala",
+      "gymPicker": "Elige un gimnasio",
+      "kpi": {
+        "visits": "Visitas · 30 días",
+        "members": "Socios · 30 días",
+        "newMembers": "{count, plural, =0 {sin visitas nuevas} one {# primera visita} other {# primeras visitas}}",
+        "returning": "Volvieron",
+        "returningSub": "vinieron dos veces o más",
+        "peak": "Pico de afluencia",
+        "peakSub": "{people} de {capacity} · {slot}",
+        "noPeak": "Aún no hay suficientes check-ins",
+        "trend": "{trend}% frente a los 30 días anteriores",
+        "perMember": "{count} visitas por socio"
+      },
+      "heatmap": {
+        "title": "Cuándo se llena",
+        "hint": "Personas estimadas en sala, media de las últimas {weeks} semanas.",
+        "aria": "Mapa de afluencia por día y hora",
+        "cell": "{day} {hour}: unas {people} personas",
+        "closed": "Cerrado",
+        "quiet": "Tranquilo",
+        "busy": "Lleno",
+        "crowded": "Cerca del aforo",
+        "empty": "Aún no hay check-ins en las últimas {weeks} semanas. El mapa se llena cuando los socios hacen check-in."
+      },
+      "moments": {
+        "title": "Momentos para actuar",
+        "busiest": "Más lleno",
+        "busiestHint": "Pon más personal en sala y evita clases en esta franja.",
+        "quietest": "Hora abierta más tranquila",
+        "quietestHint": "Buena franja para pases fuera de hora punta o promociones.",
+        "crowded": "Horas llenas por semana",
+        "crowdedHint": "Horas en las que la sala llega al {share}% de tu aforo de {capacity}.",
+        "byDay": "Visitas medias por día",
+        "people": "{people} personas"
+      },
+      "attendance": {
+        "title": "Asistencia",
+        "hint": "Check-ins por semana, últimas {weeks} semanas.",
+        "aria": "Visitas por semana",
+        "bar": "Semana del {date}: {visits, plural, one {# visita} other {# visitas}} de {members, plural, one {# socio} other {# socios}}",
+        "thisWeek": "Esta semana",
+        "visits": "Visitas",
+        "members": "Socios"
+      },
+      "equipment": {
+        "title": "Demanda de equipamiento",
+        "hint": "Porcentaje de series registradas aquí en los últimos 30 días, junto a tu porcentaje de equipos operativos.",
+        "demand": "Uso registrado",
+        "supply": "Tu equipamiento",
+        "items": "{count, plural, one {# equipo} other {# equipos}}",
+        "sets": "{count, plural, one {# serie} other {# series}}",
+        "summary": "{workouts, plural, one {# entrenamiento} other {# entrenamientos}} de {members, plural, one {# socio} other {# socios}} · {sets, plural, one {# serie} other {# series}}",
+        "early": "Lectura inicial: las señales se afianzan a partir de unas {min} series registradas.",
+        "noFloorTitle": "Cuéntanos qué hay en tu sala",
+        "noFloorBody": "Registra tus zonas y equipos una vez. Luego lo comparamos con lo que los socios entrenan de verdad.",
+        "noFloorCta": "Configurar sala",
+        "noWorkoutsTitle": "Aún no hay entrenamientos registrados aquí",
+        "noWorkoutsBody": "Cuando los socios hacen check-in y registran un entrenamiento en la app de Fit Planet, sus series cuentan aquí para tu equipamiento.",
+        "signal": {
+          "high": "Muy demandado",
+          "balanced": "Equilibrado",
+          "low": "Poco usado",
+          "unused": "Sin uso",
+          "missing": "No registrado"
+        }
+      },
+      "zones": {
+        "title": "Zonas",
+        "hint": "Porcentaje de series registradas por zona.",
+        "items": "{count, plural, one {# equipo} other {# equipos}}",
+        "faulty": "{count} averiados",
+        "empty": "Añade zonas en la configuración de sala para ver qué áreas usan más los socios.",
+        "edit": "Editar sala"
+      },
+      "faulty": {
+        "title": "Fuera de servicio",
+        "empty": "Nada marcado como averiado. Marca los equipos rotos en la configuración para que no cuenten como disponibles.",
+        "noZone": "Sin zona"
+      },
+      "compare": {
+        "title": "Tus gimnasios lado a lado",
+        "hint": "Últimos 30 días. Los ingresos suman reservas online y en recepción en la moneda de cada gimnasio.",
+        "gym": "Gimnasio",
+        "visits": "Visitas",
+        "members": "Socios",
+        "revenue": "Ingresos",
+        "busiest": "Más lleno",
+        "rating": "Valoración",
+        "open": "Abrir el análisis de {gym}"
+      },
+      "method": {
+        "title": "Cómo se calculan estas cifras",
+        "body": "Cada check-in cuenta como una visita. La afluencia supone visitas de unos {minutes} minutos, así que son estimaciones, no recuentos. El uso del equipamiento viene de entrenamientos que los socios registran en la app pocas horas después de hacer check-in aquí. No se usan cámaras y solo ves totales, nunca quién entrenó en qué."
+      }
+    },
+    "floor": {
+      "title": "Configurar sala",
+      "description": "Registra las zonas de {gym} y el equipamiento de cada una. Los socios nunca lo ven.",
+      "back": "Volver al análisis",
+      "zones": "Zonas",
+      "zonesHint": "Áreas del gimnasio, como la zona de cardio o la de peso libre.",
+      "addZone": "Añadir zona",
+      "zoneName": "Nombre de la zona",
+      "zoneKind": "Tipo",
+      "removeZone": "Quitar {name}",
+      "noZones": "Aún no hay zonas. Añade una o empieza con las sugeridas.",
+      "suggest": "Añadir zonas sugeridas",
+      "assets": "Equipamiento",
+      "assetsHint": "Cuenta cada máquina o juego una vez. Marca los equipos rotos como averiados para que no cuenten como disponibles.",
+      "addAsset": "Añadir equipo",
+      "assetName": "Nombre",
+      "assetNamePlaceholder": "p. ej. cinta Life Fitness",
+      "category": "Tipo",
+      "zone": "Zona",
+      "noZone": "Sin zona",
+      "quantity": "Cant.",
+      "status": "Estado",
+      "ok": "Operativo",
+      "faulty": "Averiado",
+      "removeAsset": "Quitar {name}",
+      "noAssets": "Aún no hay equipamiento registrado.",
+      "count": "{zones, plural, one {# zona} other {# zonas}} · {items, plural, one {# equipo} other {# equipos}}",
+      "save": "Guardar sala",
+      "saving": "Guardando…",
+      "unsaved": "Cambios sin guardar",
+      "failed": "No se pudo guardar la sala",
+      "kinds": {
+        "cardio": "Cardio",
+        "free_weights": "Peso libre",
+        "machines": "Máquinas",
+        "functional": "Funcional",
+        "studio": "Sala de clases",
+        "other": "Otra"
+      },
+      "categories": {
+        "treadmill": "Cinta de correr",
+        "bike": "Bicicleta",
+        "rowing_machine": "Remo",
+        "barbell": "Barra y rack",
+        "dumbbell": "Mancuernas",
+        "kettlebell": "Kettlebells",
+        "bench": "Banco",
+        "cable": "Poleas",
+        "machine": "Máquina de fuerza",
+        "pull_up_bar": "Barra de dominadas",
+        "resistance_band": "Bandas",
+        "other": "Otro"
+      }
     }
   },
   "heroWallet": {
@@ -1902,7 +2057,8 @@
       "tooShort": "Es demasiado corto",
       "invalid": "Revisa este campo",
       "handle": "Solo el usuario, sin el enlace",
-      "timezone": "Elige una zona horaria válida"
+      "timezone": "Elige una zona horaria válida",
+      "floorName": "Ponle un nombre."
     },
     "done": {
       "bookingCancelled": "Reserva cancelada.",
@@ -1922,7 +2078,8 @@
       "savedToRoutines": "Guardado en tus rutinas",
       "socialSaved": "Perfil social guardado.",
       "unpublished": "Ficha oculta en las búsquedas.",
-      "inviteSent": "Invitación enviada a {email}."
+      "inviteSent": "Invitación enviada a {email}.",
+      "floorSaved": "Sala guardada. El análisis ya la usa."
     }
   },
   "notify": {

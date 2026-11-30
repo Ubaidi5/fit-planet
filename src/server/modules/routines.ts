@@ -110,6 +110,21 @@ export interface WorkoutInput {
 }
 
 /** Stores a finished workout and bumps the routine's counters */
+/** How long before a workout's start a check-in still counts as "training at that gym" */
+const CHECKIN_WINDOW_MS = 3 * 3600_000;
+
+/**
+ * The gym that checked the member in shortly before or during this workout,
+ * so its owner can see which equipment members use. Null when they trained elsewhere.
+ */
+async function gymTrainedAt(userId: ObjectId, startedAt: Date, completedAt: Date): Promise<ObjectId | null> {
+  const checkin = await (await collections.checkins()).findOne(
+    { userId, at: { $gte: new Date(startedAt.getTime() - CHECKIN_WINDOW_MS), $lte: completedAt } },
+    { sort: { at: -1 }, projection: { gymId: 1 } },
+  );
+  return checkin?.gymId ?? null;
+}
+
 export async function logWorkout(userId: ObjectId, input: WorkoutInput) {
   const routines = await collections.routines();
   const routine = input.routineId ? await routines.findOne({ _id: input.routineId, userId }) : null;
@@ -133,6 +148,7 @@ export async function logWorkout(userId: ObjectId, input: WorkoutInput) {
   const doc: WorkoutDoc = {
     _id: new ObjectId(),
     userId,
+    gymId: await gymTrainedAt(userId, startedAt, now),
     routineId: routine?._id ?? null,
     routineName: routine?.name ?? "Workout",
     startedAt,

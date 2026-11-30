@@ -24,6 +24,7 @@ means adding one file there and changing an env var.
 bun install
 cp .env.example .env.local   # fill DB_URI and AUTH_SECRET at minimum
 bun run db:seed              # demo gyms + owner@fitplanet.dev / member@fitplanet.dev (fitplanet123)
+bun run db:demo-insights     # optional: sample floor + 8 weeks of check-ins for Studio > Insights
 bun dev
 ```
 

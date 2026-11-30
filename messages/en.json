@@ -1371,7 +1371,8 @@
         "scan": "Scan",
         "alerts": "Alerts"
       },
-      "team": "Team"
+      "team": "Team",
+      "insights": "Insights"
     },
     "pages": {
       "inbox": "Inbox",
@@ -1551,7 +1552,8 @@
       "scan": "Scan",
       "noCheckins": "No one has checked in yet.",
       "peak": "Peak hours",
-      "peakHint": "Average check-ins per hour, last 30 days"
+      "peakHint": "Average check-ins per hour, last 30 days",
+      "openInsights": "Open insights"
     },
     "bookings": {
       "range": "{from} to {to}",
@@ -1770,6 +1772,159 @@
       "expiredTitle": "This invite has expired",
       "expiredText": "Invite links work for seven days. Ask the gym owner to send a new one.",
       "toStudio": "Go to Fit Planet Studio"
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "How members use {gym}, from check-ins and logged workouts.",
+      "setup": "Set up floor",
+      "gymPicker": "Choose a gym",
+      "kpi": {
+        "visits": "Visits · 30 days",
+        "members": "Members · 30 days",
+        "newMembers": "{count, plural, =0 {no first-timers} one {# first-timer} other {# first-timers}}",
+        "returning": "Came back",
+        "returningSub": "visited twice or more",
+        "peak": "Peak crowd",
+        "peakSub": "{people} of {capacity} · {slot}",
+        "noPeak": "Not enough check-ins yet",
+        "trend": "{trend}% vs previous 30 days",
+        "perMember": "{count} visits per member"
+      },
+      "heatmap": {
+        "title": "When it gets busy",
+        "hint": "Estimated people on the floor, average of the last {weeks} weeks.",
+        "aria": "Crowd heatmap by weekday and hour",
+        "cell": "{day} {hour}: about {people} people",
+        "closed": "Closed",
+        "quiet": "Quiet",
+        "busy": "Busy",
+        "crowded": "Near capacity",
+        "empty": "No check-ins in the last {weeks} weeks yet. The map fills in as members check in."
+      },
+      "moments": {
+        "title": "Moments to act on",
+        "busiest": "Busiest",
+        "busiestHint": "Add floor staff and keep classes out of this slot.",
+        "quietest": "Quietest open hour",
+        "quietestHint": "A good slot for off-peak passes or member promotions.",
+        "crowded": "Crowded hours a week",
+        "crowdedHint": "Hours when the floor reaches {share}% of your capacity of {capacity}.",
+        "byDay": "Average visits by weekday",
+        "people": "{people} people"
+      },
+      "attendance": {
+        "title": "Attendance",
+        "hint": "Weekly check-ins, last {weeks} weeks.",
+        "aria": "Weekly visits",
+        "bar": "Week of {date}: {visits, plural, one {# visit} other {# visits}} by {members, plural, one {# member} other {# members}}",
+        "thisWeek": "This week",
+        "visits": "Visits",
+        "members": "Members"
+      },
+      "equipment": {
+        "title": "Equipment demand",
+        "hint": "Share of sets members logged here in the last 30 days, next to your share of working equipment.",
+        "demand": "Logged use",
+        "supply": "Your equipment",
+        "items": "{count, plural, one {# item} other {# items}}",
+        "sets": "{count, plural, one {# set} other {# sets}}",
+        "summary": "{workouts, plural, one {# workout} other {# workouts}} by {members, plural, one {# member} other {# members}} · {sets, plural, one {# set} other {# sets}}",
+        "early": "Early read: these signals firm up after about {min} logged sets.",
+        "noFloorTitle": "Tell us what's on your floor",
+        "noFloorBody": "List your zones and equipment once. We then compare it with what members actually train on.",
+        "noFloorCta": "Set up floor",
+        "noWorkoutsTitle": "No workouts logged here yet",
+        "noWorkoutsBody": "When members check in and log a workout in the Fit Planet app, the sets count toward your equipment here.",
+        "signal": {
+          "high": "In demand",
+          "balanced": "Balanced",
+          "low": "Under-used",
+          "unused": "Not used",
+          "missing": "Not listed"
+        }
+      },
+      "zones": {
+        "title": "Zones",
+        "hint": "Share of logged sets per zone.",
+        "items": "{count, plural, one {# item} other {# items}}",
+        "faulty": "{count} faulty",
+        "empty": "Add zones in floor setup to see which areas members use most.",
+        "edit": "Edit floor"
+      },
+      "faulty": {
+        "title": "Out of order",
+        "empty": "Nothing marked faulty. Mark broken items in floor setup so they don't count as available.",
+        "noZone": "No zone"
+      },
+      "compare": {
+        "title": "Your gyms side by side",
+        "hint": "Last 30 days. Revenue counts online and desk bookings in each gym's currency.",
+        "gym": "Gym",
+        "visits": "Visits",
+        "members": "Members",
+        "revenue": "Revenue",
+        "busiest": "Busiest",
+        "rating": "Rating",
+        "open": "Open {gym} insights"
+      },
+      "method": {
+        "title": "How these numbers work",
+        "body": "Each check-in counts as one visit. Crowd levels assume a visit lasts about {minutes} minutes, so they are estimates, not head counts. Equipment use comes from workouts members log in the app within a few hours of checking in here. No cameras are used, and you only see totals, never who trained on what."
+      }
+    },
+    "floor": {
+      "title": "Floor setup",
+      "description": "List the zones of {gym} and the equipment in them. Members never see this.",
+      "back": "Back to insights",
+      "zones": "Zones",
+      "zonesHint": "Areas of the gym, like the cardio deck or the free weights room.",
+      "addZone": "Add zone",
+      "zoneName": "Zone name",
+      "zoneKind": "Type",
+      "removeZone": "Remove {name}",
+      "noZones": "No zones yet. Add one, or start with the suggested set.",
+      "suggest": "Add suggested zones",
+      "assets": "Equipment",
+      "assetsHint": "Count each machine or set once. Mark broken items as faulty so they don't count as available.",
+      "addAsset": "Add equipment",
+      "assetName": "Name",
+      "assetNamePlaceholder": "e.g. Life Fitness treadmill",
+      "category": "Kind",
+      "zone": "Zone",
+      "noZone": "No zone",
+      "quantity": "Qty",
+      "status": "Status",
+      "ok": "Working",
+      "faulty": "Faulty",
+      "removeAsset": "Remove {name}",
+      "noAssets": "No equipment listed yet.",
+      "count": "{zones, plural, one {# zone} other {# zones}} · {items, plural, one {# item} other {# items}}",
+      "save": "Save floor",
+      "saving": "Saving…",
+      "unsaved": "Unsaved changes",
+      "failed": "Couldn't save the floor",
+      "kinds": {
+        "cardio": "Cardio",
+        "free_weights": "Free weights",
+        "machines": "Machines",
+        "functional": "Functional",
+        "studio": "Studio",
+        "other": "Other"
+      },
+      "categories": {
+        "treadmill": "Treadmill",
+        "bike": "Bike",
+        "rowing_machine": "Rowing machine",
+        "barbell": "Barbell & rack",
+        "dumbbell": "Dumbbells",
+        "kettlebell": "Kettlebells",
+        "bench": "Bench",
+        "cable": "Cable station",
+        "machine": "Weight machine",
+        "pull_up_bar": "Pull-up bar",
+        "resistance_band": "Bands",
+        "other": "Other"
+      }
     }
   },
   "heroWallet": {
@@ -1902,7 +2057,8 @@
       "tooShort": "That's too short",
       "invalid": "Check this field",
       "handle": "Use the handle only, without the link",
-      "timezone": "Pick a valid time zone"
+      "timezone": "Pick a valid time zone",
+      "floorName": "Give it a name."
     },
     "done": {
       "bookingCancelled": "Booking cancelled.",
@@ -1922,7 +2078,8 @@
       "savedToRoutines": "Saved to your routines",
       "socialSaved": "Social profile saved.",
       "unpublished": "Listing hidden from search.",
-      "inviteSent": "Invite sent to {email}."
+      "inviteSent": "Invite sent to {email}.",
+      "floorSaved": "Floor saved. Insights use it right away."
     }
   },
   "notify": {
