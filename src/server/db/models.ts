@@ -364,3 +364,26 @@ export interface StaffInviteDoc {
   createdAt: Date;
   expiresAt: Date;
 }
+
+/**
+ * One signed-in members-app device. The refresh token is `<_id>.<secret>`; only a hash of the
+ * current secret is stored, and it changes on every refresh. Presenting an older secret means the
+ * token was copied, so the whole session is revoked.
+ */
+export interface ApiSessionDoc {
+  _id: string;
+  userId: ObjectId;
+  tokenHash: string;
+  /** The secret before the last rotation, accepted briefly so two tabs refreshing together don't log out */
+  previousHash?: string;
+  rotatedAt: Date;
+  createdAt: Date;
+  lastUsedAt: Date;
+  /** Sliding: pushed forward on each refresh, never past absoluteExpiresAt. Mongo deletes the doc after it */
+  expiresAt: Date;
+  absoluteExpiresAt: Date;
+  revokedAt?: Date;
+  revokedReason?: "logout" | "reuse" | "password" | "suspended";
+  userAgent?: string;
+  ip?: string;
+}

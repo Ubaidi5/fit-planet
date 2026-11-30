@@ -260,3 +260,14 @@ Setup notes:
 posts per second. Copy it again to `/etc/nginx/conf.d/fitplanet-zone.conf`,
 copy `deploy/nginx-locations.conf` to where your site includes it, then run
 `sudo nginx -t && sudo systemctl reload nginx`.
+
+## 14. Members app API (when the members PWA goes live)
+
+The members app (repo `KarachiSol/fit-planet-mobile-app`) calls `/api/v1` on this server.
+
+- Host the app on a subdomain of the main site, e.g. `app.fitplanet.com`, so its
+  sign-in cookie works (same site as `APP_URL`).
+- Set `MEMBERS_APP_ORIGINS=https://app.fitplanet.com` in the server's env (exact
+  origin, no trailing slash; comma separate more than one).
+- Optional: `MEMBERS_API_JWT_SECRET` (`openssl rand -base64 32`). Without it a key is
+  derived from `AUTH_SECRET`; changing either signs every app user out within 15 minutes.
