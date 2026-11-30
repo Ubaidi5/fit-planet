@@ -1,6 +1,7 @@
 import type { ObjectId } from "mongodb";
 import type { Attribution } from "@/server/services/conversions/types";
 import type { AddOn, Equipment, GymClass, OperatingHours, Trainer } from "@/lib/data/mock-gym-details";
+import type { AssetCategory, ZoneKind } from "@/lib/floor";
 
 /** Document shapes stored in MongoDB. UI-facing types live in `src/lib/types`. */
 
@@ -100,9 +101,36 @@ export interface GymDoc {
   /** Sample studio loaded by scripts/demo-studios.ts; the admin console can remove them all at once */
   isDemo?: boolean;
   suspension?: Suspension;
+  /** Zones and equipment the owner set up for Gym Insights */
+  floor?: GymFloor;
   createdAt: Date;
   updatedAt: Date;
 }
+
+/** The gym floor as the owner describes it: areas and the equipment in them */
+export interface GymFloor {
+  zones: FloorZone[];
+  assets: FloorAsset[];
+  updatedAt: Date;
+}
+
+export interface FloorZone {
+  /** Short random id, stable across edits */
+  id: string;
+  name: string;
+  kind: ZoneKind;
+}
+
+export interface FloorAsset {
+  id: string;
+  name: string;
+  category: AssetCategory;
+  /** A FloorZone id, or null when not placed in a zone */
+  zoneId: string | null;
+  quantity: number;
+  status: "ok" | "faulty";
+}
+
 
 export type PassType = "day" | "week" | "month";
 
@@ -260,6 +288,8 @@ export interface WorkoutDoc {
   startedAt: Date;
   completedAt: Date;
   durationMin: number;
+  /** Gym the member was checked in at while training, used for equipment insights */
+  gymId?: ObjectId | null;
   exercises: { exerciseId: string; sets: { reps: number; weight: number | null; done: boolean }[] }[];
   /** Sum of reps x weight over completed sets */
   volumeKg: number;

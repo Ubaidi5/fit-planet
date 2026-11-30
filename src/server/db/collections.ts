@@ -82,6 +82,8 @@ export function ensureIndexes() {
         db.collection("push_tokens").createIndex({ userId: 1 }),
         db.collection("routines").createIndex({ userId: 1, updatedAt: -1 }),
         db.collection("workouts").createIndex({ userId: 1, completedAt: -1 }),
+        // Gym Insights: equipment use per gym
+        db.collection("workouts").createIndex({ gymId: 1, completedAt: -1 }, { partialFilterExpression: { gymId: { $type: "objectId" } } }),
         db.collection("users").createIndex({ handle: 1 }, { unique: true, sparse: true }),
         db.collection("follows").createIndex({ followerId: 1, followeeId: 1 }, { unique: true }),
         db.collection("follows").createIndex({ followeeId: 1, createdAt: -1 }),

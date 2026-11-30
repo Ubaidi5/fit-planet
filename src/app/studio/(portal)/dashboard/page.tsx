@@ -274,7 +274,12 @@ export default async function StudioDashboardPage() {
 
           {/* Peak hours (desktop) */}
           <section className={cn(card, "hidden p-6 sm:block")}>
-            <h2 className="text-base font-semibold text-ink">{t("peak")}</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-base font-semibold text-ink">{t("peak")}</h2>
+              <Link href="/studio/insights" className="shrink-0 text-sm font-semibold text-emerald-700">
+                {t("openInsights")}
+              </Link>
+            </div>
             <p className="mb-4 text-sm text-gray-500">{t("peakHint")}</p>
             <HourlyStrip hourly={stats.hourly} currentHour={hour} />
           </section>

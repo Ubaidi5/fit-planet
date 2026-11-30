@@ -1371,7 +1371,8 @@
         "scan": "Scan",
         "alerts": "Hinweise"
       },
-      "team": "Team"
+      "team": "Team",
+      "insights": "Insights"
     },
     "pages": {
       "inbox": "Posteingang",
@@ -1551,7 +1552,8 @@
       "scan": "Scannen",
       "noCheckins": "Noch niemand hat eingecheckt.",
       "peak": "Stoßzeiten",
-      "peakHint": "Check-ins pro Stunde im Schnitt, letzte 30 Tage"
+      "peakHint": "Check-ins pro Stunde im Schnitt, letzte 30 Tage",
+      "openInsights": "Insights öffnen"
     },
     "bookings": {
       "range": "{from} bis {to}",
@@ -1770,6 +1772,159 @@
       "expiredTitle": "Diese Einladung ist abgelaufen",
       "expiredText": "Einladungslinks gelten sieben Tage. Bitte den Gym-Inhaber um einen neuen.",
       "toStudio": "Zu Fit Planet Studio"
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "Wie Mitglieder {gym} nutzen, aus Check-ins und erfassten Workouts.",
+      "setup": "Fläche einrichten",
+      "gymPicker": "Studio wählen",
+      "kpi": {
+        "visits": "Besuche · 30 Tage",
+        "members": "Mitglieder · 30 Tage",
+        "newMembers": "{count, plural, =0 {keine Erstbesucher} one {# Erstbesucher} other {# Erstbesucher}}",
+        "returning": "Wiedergekommen",
+        "returningSub": "zwei oder mehr Besuche",
+        "peak": "Höchste Auslastung",
+        "peakSub": "{people} von {capacity} · {slot}",
+        "noPeak": "Noch zu wenige Check-ins",
+        "trend": "{trend}% ggü. den 30 Tagen davor",
+        "perMember": "{count} Besuche pro Mitglied"
+      },
+      "heatmap": {
+        "title": "Wann es voll wird",
+        "hint": "Geschätzte Personen auf der Fläche, Durchschnitt der letzten {weeks} Wochen.",
+        "aria": "Auslastung nach Wochentag und Uhrzeit",
+        "cell": "{day} {hour}: etwa {people} Personen",
+        "closed": "Geschlossen",
+        "quiet": "Ruhig",
+        "busy": "Voll",
+        "crowded": "Nahe Kapazität",
+        "empty": "In den letzten {weeks} Wochen gab es noch keine Check-ins. Die Karte füllt sich, sobald Mitglieder einchecken."
+      },
+      "moments": {
+        "title": "Wo du handeln kannst",
+        "busiest": "Am vollsten",
+        "busiestHint": "Mehr Personal auf die Fläche und keine Kurse in dieses Zeitfenster legen.",
+        "quietest": "Ruhigste Öffnungsstunde",
+        "quietestHint": "Gut für Off-Peak-Pässe oder Aktionen für Mitglieder.",
+        "crowded": "Volle Stunden pro Woche",
+        "crowdedHint": "Stunden, in denen die Fläche {share}% deiner Kapazität von {capacity} erreicht.",
+        "byDay": "Durchschnittliche Besuche je Wochentag",
+        "people": "{people} Personen"
+      },
+      "attendance": {
+        "title": "Besuche",
+        "hint": "Check-ins pro Woche, letzte {weeks} Wochen.",
+        "aria": "Besuche pro Woche",
+        "bar": "Woche ab {date}: {visits, plural, one {# Besuch} other {# Besuche}} von {members, plural, one {# Mitglied} other {# Mitgliedern}}",
+        "thisWeek": "Diese Woche",
+        "visits": "Besuche",
+        "members": "Mitglieder"
+      },
+      "equipment": {
+        "title": "Gerätenachfrage",
+        "hint": "Anteil der Sätze, die Mitglieder hier in den letzten 30 Tagen erfasst haben, neben deinem Anteil funktionierender Geräte.",
+        "demand": "Erfasste Nutzung",
+        "supply": "Deine Geräte",
+        "items": "{count, plural, one {# Gerät} other {# Geräte}}",
+        "sets": "{count, plural, one {# Satz} other {# Sätze}}",
+        "summary": "{workouts, plural, one {# Workout} other {# Workouts}} von {members, plural, one {# Mitglied} other {# Mitgliedern}} · {sets, plural, one {# Satz} other {# Sätze}}",
+        "early": "Erste Tendenz: Die Signale werden ab etwa {min} erfassten Sätzen belastbar.",
+        "noFloorTitle": "Sag uns, was auf deiner Fläche steht",
+        "noFloorBody": "Lege deine Bereiche und Geräte einmal an. Dann vergleichen wir sie mit dem, woran Mitglieder wirklich trainieren.",
+        "noFloorCta": "Fläche einrichten",
+        "noWorkoutsTitle": "Hier wurden noch keine Workouts erfasst",
+        "noWorkoutsBody": "Wenn Mitglieder einchecken und in der Fit Planet App ein Workout erfassen, zählen die Sätze hier für deine Geräte.",
+        "signal": {
+          "high": "Gefragt",
+          "balanced": "Ausgewogen",
+          "low": "Wenig genutzt",
+          "unused": "Ungenutzt",
+          "missing": "Nicht erfasst"
+        }
+      },
+      "zones": {
+        "title": "Bereiche",
+        "hint": "Anteil der erfassten Sätze je Bereich.",
+        "items": "{count, plural, one {# Gerät} other {# Geräte}}",
+        "faulty": "{count} defekt",
+        "empty": "Lege Bereiche in der Flächeneinrichtung an, um zu sehen, welche Zonen am meisten genutzt werden.",
+        "edit": "Fläche bearbeiten"
+      },
+      "faulty": {
+        "title": "Außer Betrieb",
+        "empty": "Nichts als defekt markiert. Markiere kaputte Geräte in der Flächeneinrichtung, damit sie nicht als verfügbar zählen.",
+        "noZone": "Kein Bereich"
+      },
+      "compare": {
+        "title": "Deine Studios im Vergleich",
+        "hint": "Letzte 30 Tage. Der Umsatz zählt Online- und Theken-Buchungen in der Währung des jeweiligen Studios.",
+        "gym": "Studio",
+        "visits": "Besuche",
+        "members": "Mitglieder",
+        "revenue": "Umsatz",
+        "busiest": "Am vollsten",
+        "rating": "Bewertung",
+        "open": "Insights für {gym} öffnen"
+      },
+      "method": {
+        "title": "So entstehen diese Zahlen",
+        "body": "Jeder Check-in zählt als ein Besuch. Die Auslastung geht von etwa {minutes} Minuten pro Besuch aus, ist also eine Schätzung und keine Zählung. Die Gerätenutzung stammt aus Workouts, die Mitglieder wenige Stunden nach dem Check-in hier in der App erfassen. Es werden keine Kameras genutzt, und du siehst nur Summen, nie wer an welchem Gerät trainiert hat."
+      }
+    },
+    "floor": {
+      "title": "Flächeneinrichtung",
+      "description": "Lege die Bereiche von {gym} und die Geräte darin an. Mitglieder sehen das nie.",
+      "back": "Zurück zu Insights",
+      "zones": "Bereiche",
+      "zonesHint": "Teile des Studios, etwa die Cardio-Fläche oder der Freihantelraum.",
+      "addZone": "Bereich hinzufügen",
+      "zoneName": "Name des Bereichs",
+      "zoneKind": "Art",
+      "removeZone": "{name} entfernen",
+      "noZones": "Noch keine Bereiche. Füge einen hinzu oder starte mit den Vorschlägen.",
+      "suggest": "Vorgeschlagene Bereiche hinzufügen",
+      "assets": "Geräte",
+      "assetsHint": "Zähle jedes Gerät oder Set einmal. Markiere kaputte Geräte als defekt, damit sie nicht als verfügbar zählen.",
+      "addAsset": "Gerät hinzufügen",
+      "assetName": "Name",
+      "assetNamePlaceholder": "z. B. Life Fitness Laufband",
+      "category": "Art",
+      "zone": "Bereich",
+      "noZone": "Kein Bereich",
+      "quantity": "Anz.",
+      "status": "Status",
+      "ok": "In Ordnung",
+      "faulty": "Defekt",
+      "removeAsset": "{name} entfernen",
+      "noAssets": "Noch keine Geräte angelegt.",
+      "count": "{zones, plural, one {# Bereich} other {# Bereiche}} · {items, plural, one {# Gerät} other {# Geräte}}",
+      "save": "Fläche speichern",
+      "saving": "Speichern…",
+      "unsaved": "Nicht gespeichert",
+      "failed": "Fläche konnte nicht gespeichert werden",
+      "kinds": {
+        "cardio": "Cardio",
+        "free_weights": "Freihanteln",
+        "machines": "Geräte",
+        "functional": "Functional",
+        "studio": "Kursraum",
+        "other": "Sonstiges"
+      },
+      "categories": {
+        "treadmill": "Laufband",
+        "bike": "Fahrrad",
+        "rowing_machine": "Rudergerät",
+        "barbell": "Langhantel & Rack",
+        "dumbbell": "Kurzhanteln",
+        "kettlebell": "Kettlebells",
+        "bench": "Bank",
+        "cable": "Kabelzug",
+        "machine": "Kraftgerät",
+        "pull_up_bar": "Klimmzugstange",
+        "resistance_band": "Bänder",
+        "other": "Sonstiges"
+      }
     }
   },
   "heroWallet": {
@@ -1902,7 +2057,8 @@
       "tooShort": "Das ist zu kurz",
       "invalid": "Bitte prüfe dieses Feld",
       "handle": "Nur den Nutzernamen, ohne Link",
-      "timezone": "Wähle eine gültige Zeitzone"
+      "timezone": "Wähle eine gültige Zeitzone",
+      "floorName": "Gib einen Namen ein."
     },
     "done": {
       "bookingCancelled": "Buchung storniert.",
@@ -1922,7 +2078,8 @@
       "savedToRoutines": "In deinen Routinen gespeichert",
       "socialSaved": "Social-Profil gespeichert.",
       "unpublished": "Eintrag aus der Suche ausgeblendet.",
-      "inviteSent": "Einladung an {email} gesendet."
+      "inviteSent": "Einladung an {email} gesendet.",
+      "floorSaved": "Fläche gespeichert. Insights nutzen sie sofort."
     }
   },
   "notify": {

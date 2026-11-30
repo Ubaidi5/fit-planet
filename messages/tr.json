@@ -1371,7 +1371,8 @@
         "scan": "Tara",
         "alerts": "Uyarılar"
       },
-      "team": "Ekip"
+      "team": "Ekip",
+      "insights": "Analizler"
     },
     "pages": {
       "inbox": "Gelen kutusu",
@@ -1551,7 +1552,8 @@
       "scan": "Tara",
       "noCheckins": "Henüz kimse giriş yapmadı.",
       "peak": "Yoğun saatler",
-      "peakHint": "Saat başına ortalama giriş, son 30 gün"
+      "peakHint": "Saat başına ortalama giriş, son 30 gün",
+      "openInsights": "Analizleri aç"
     },
     "bookings": {
       "range": "{from} - {to}",
@@ -1770,6 +1772,159 @@
       "expiredTitle": "Bu davetin süresi doldu",
       "expiredText": "Davet bağlantıları yedi gün geçerlidir. Salon sahibinden yenisini iste.",
       "toStudio": "Fit Planet Studio'ya git"
+    },
+    "insights": {
+      "title": "Analizler",
+      "description": "Üyelerin {gym} salonunu nasıl kullandığı, girişlere ve kaydedilen antrenmanlara göre.",
+      "setup": "Salonu ayarla",
+      "gymPicker": "Salon seçin",
+      "kpi": {
+        "visits": "Ziyaret · 30 gün",
+        "members": "Üye · 30 gün",
+        "newMembers": "{count, plural, =0 {ilk kez gelen yok} other {# ilk kez gelen}}",
+        "returning": "Tekrar gelen",
+        "returningSub": "iki veya daha fazla ziyaret",
+        "peak": "En yoğun an",
+        "peakSub": "{people} / {capacity} · {slot}",
+        "noPeak": "Henüz yeterli giriş yok",
+        "trend": "önceki 30 güne göre %{trend}",
+        "perMember": "Üye başına {count} ziyaret"
+      },
+      "heatmap": {
+        "title": "Ne zaman doluyor",
+        "hint": "Salondaki tahmini kişi sayısı, son {weeks} haftanın ortalaması.",
+        "aria": "Gün ve saate göre yoğunluk haritası",
+        "cell": "{day} {hour}: yaklaşık {people} kişi",
+        "closed": "Kapalı",
+        "quiet": "Sakin",
+        "busy": "Yoğun",
+        "crowded": "Kapasiteye yakın",
+        "empty": "Son {weeks} haftada henüz giriş yok. Üyeler giriş yaptıkça harita dolar."
+      },
+      "moments": {
+        "title": "Harekete geçme zamanları",
+        "busiest": "En yoğun",
+        "busiestHint": "Salona daha fazla personel koyun ve bu saate ders koymayın.",
+        "quietest": "En sakin açık saat",
+        "quietestHint": "Yoğun olmayan saat pasoları veya üye kampanyaları için iyi bir saat.",
+        "crowded": "Haftalık yoğun saat",
+        "crowdedHint": "Salonun {capacity} kişilik kapasitenizin %{share} seviyesine ulaştığı saatler.",
+        "byDay": "Günlere göre ortalama ziyaret",
+        "people": "{people} kişi"
+      },
+      "attendance": {
+        "title": "Katılım",
+        "hint": "Haftalık girişler, son {weeks} hafta.",
+        "aria": "Haftalık ziyaretler",
+        "bar": "{date} haftası: {members} üyeden {visits} ziyaret",
+        "thisWeek": "Bu hafta",
+        "visits": "Ziyaret",
+        "members": "Üye"
+      },
+      "equipment": {
+        "title": "Ekipman talebi",
+        "hint": "Son 30 günde burada kaydedilen setlerin payı ve çalışan ekipmanınızın payı yan yana.",
+        "demand": "Kaydedilen kullanım",
+        "supply": "Ekipmanınız",
+        "items": "{count} adet",
+        "sets": "{count} set",
+        "summary": "{members} üyeden {workouts} antrenman · {sets} set",
+        "early": "İlk okuma: sinyaller yaklaşık {min} set kaydedildikten sonra netleşir.",
+        "noFloorTitle": "Salonunuzda ne olduğunu anlatın",
+        "noFloorBody": "Alanlarınızı ve ekipmanınızı bir kez girin. Sonra bunu üyelerin gerçekte ne kullandığıyla karşılaştırırız.",
+        "noFloorCta": "Salonu ayarla",
+        "noWorkoutsTitle": "Burada henüz antrenman kaydedilmedi",
+        "noWorkoutsBody": "Üyeler giriş yapıp Fit Planet uygulamasında antrenman kaydettiğinde setleri burada ekipmanınıza sayılır.",
+        "signal": {
+          "high": "Talep yüksek",
+          "balanced": "Dengeli",
+          "low": "Az kullanılıyor",
+          "unused": "Kullanılmıyor",
+          "missing": "Listede yok"
+        }
+      },
+      "zones": {
+        "title": "Alanlar",
+        "hint": "Alanlara göre kaydedilen set payı.",
+        "items": "{count} adet",
+        "faulty": "{count} arızalı",
+        "empty": "Üyelerin en çok hangi alanları kullandığını görmek için salon ayarlarından alan ekleyin.",
+        "edit": "Salonu düzenle"
+      },
+      "faulty": {
+        "title": "Arızalı",
+        "empty": "Arızalı işaretlenen bir şey yok. Bozuk ekipmanı salon ayarlarında arızalı olarak işaretleyin, böylece kullanılabilir sayılmaz.",
+        "noZone": "Alan yok"
+      },
+      "compare": {
+        "title": "Salonlarınız yan yana",
+        "hint": "Son 30 gün. Gelir, her salonun kendi para biriminde online ve kasada yapılan rezervasyonları sayar.",
+        "gym": "Salon",
+        "visits": "Ziyaret",
+        "members": "Üye",
+        "revenue": "Gelir",
+        "busiest": "En yoğun",
+        "rating": "Puan",
+        "open": "{gym} analizlerini aç"
+      },
+      "method": {
+        "title": "Bu sayılar nasıl hesaplanıyor",
+        "body": "Her giriş bir ziyaret sayılır. Yoğunluk, bir ziyaretin yaklaşık {minutes} dakika sürdüğünü varsayar; yani sayım değil, tahmindir. Ekipman kullanımı, üyelerin burada giriş yaptıktan birkaç saat içinde uygulamada kaydettiği antrenmanlardan gelir. Kamera kullanılmaz ve yalnızca toplamları görürsünüz, kimin neyle çalıştığını asla görmezsiniz."
+      }
+    },
+    "floor": {
+      "title": "Salon ayarları",
+      "description": "{gym} içindeki alanları ve ekipmanı girin. Üyeler bunu asla görmez.",
+      "back": "Analizlere dön",
+      "zones": "Alanlar",
+      "zonesHint": "Kardiyo bölümü veya serbest ağırlık odası gibi salon alanları.",
+      "addZone": "Alan ekle",
+      "zoneName": "Alan adı",
+      "zoneKind": "Tür",
+      "removeZone": "{name} kaldır",
+      "noZones": "Henüz alan yok. Bir tane ekleyin veya önerilen alanlarla başlayın.",
+      "suggest": "Önerilen alanları ekle",
+      "assets": "Ekipman",
+      "assetsHint": "Her makineyi veya seti bir kez sayın. Bozuk ekipmanı arızalı olarak işaretleyin, böylece kullanılabilir sayılmaz.",
+      "addAsset": "Ekipman ekle",
+      "assetName": "Ad",
+      "assetNamePlaceholder": "ör. Life Fitness koşu bandı",
+      "category": "Tür",
+      "zone": "Alan",
+      "noZone": "Alan yok",
+      "quantity": "Adet",
+      "status": "Durum",
+      "ok": "Çalışıyor",
+      "faulty": "Arızalı",
+      "removeAsset": "{name} kaldır",
+      "noAssets": "Henüz ekipman girilmedi.",
+      "count": "{zones} alan · {items} adet",
+      "save": "Salonu kaydet",
+      "saving": "Kaydediliyor…",
+      "unsaved": "Kaydedilmemiş değişiklikler",
+      "failed": "Salon kaydedilemedi",
+      "kinds": {
+        "cardio": "Kardiyo",
+        "free_weights": "Serbest ağırlık",
+        "machines": "Makineler",
+        "functional": "Fonksiyonel",
+        "studio": "Ders stüdyosu",
+        "other": "Diğer"
+      },
+      "categories": {
+        "treadmill": "Koşu bandı",
+        "bike": "Bisiklet",
+        "rowing_machine": "Kürek makinesi",
+        "barbell": "Halter ve rack",
+        "dumbbell": "Dambıl",
+        "kettlebell": "Kettlebell",
+        "bench": "Sehpa",
+        "cable": "Kablo istasyonu",
+        "machine": "Ağırlık makinesi",
+        "pull_up_bar": "Barfiks barı",
+        "resistance_band": "Direnç bandı",
+        "other": "Diğer"
+      }
     }
   },
   "heroWallet": {
@@ -1902,7 +2057,8 @@
       "tooShort": "Bu çok kısa",
       "invalid": "Bu alanı kontrol et",
       "handle": "Bağlantı olmadan yalnızca kullanıcı adını yaz",
-      "timezone": "Geçerli bir saat dilimi seç"
+      "timezone": "Geçerli bir saat dilimi seç",
+      "floorName": "Bir ad verin."
     },
     "done": {
       "bookingCancelled": "Rezervasyon iptal edildi.",
@@ -1922,7 +2078,8 @@
       "savedToRoutines": "Rutinlerine kaydedildi",
       "socialSaved": "Sosyal profil kaydedildi.",
       "unpublished": "İlan aramalardan gizlendi.",
-      "inviteSent": "Davet {email} adresine gönderildi."
+      "inviteSent": "Davet {email} adresine gönderildi.",
+      "floorSaved": "Salon kaydedildi. Analizler hemen kullanıyor."
     }
   },
   "notify": {
